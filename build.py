@@ -1098,3 +1098,30 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# GOOGLE SEARCH CONSOLE VERIFICATION - AI TOOLS HUB
+from pathlib import Path as _GPath
+import re as _GRe
+
+_g_index = _GPath("dist/index.html")
+if _g_index.exists():
+    _g_html = _g_index.read_text(encoding="utf-8")
+    _g_tag = '<meta name="google-site-verification" content="bNEd929pKWnv3eiyLRpK56n4W0SSEIggL_geAzB2jk4" />'
+    _g_html = _GRe.sub(
+        r'<meta\s+name=["\']google-site-verification["\'][^>]*>\s*',
+        '',
+        _g_html,
+        flags=_GRe.I
+    )
+    if not _GRe.search(r'</head>', _g_html, flags=_GRe.I):
+        raise SystemExit("Homepage has no closing </head> tag")
+    _g_html = _GRe.sub(
+        r'</head>',
+        lambda m: _g_tag + chr(10) + m.group(0),
+        _g_html,
+        count=1,
+        flags=_GRe.I
+    )
+    _g_index.write_text(_g_html, encoding="utf-8")
+    print("[build] Google verification tag inserted.")
