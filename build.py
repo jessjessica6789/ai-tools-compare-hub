@@ -121,8 +121,8 @@ def load_pages():
             if not any(row.values()):
                 continue
 
-            prof = first(row, "profession", "role", "job_title", "job", "persona", default="Professionals")
-            wf = first(row, "workflow", "task", "use_case", "automation", "topic", default="Everyday Workflows")
+            prof = first(row, "profession_role", "profession", "role", "job_title", "job", "persona", default="Professionals")
+            wf = first(row, "workflow_task", "workflow", "task", "use_case", "automation", "topic", default="Everyday Workflows")
             cat = first(row, "industry_category", "category", "industry", default="General")
             top = first(row, "top_pick_name", "top_pick", "tool", default="Top AI Tool")
             alt1 = first(row, "alt_tool_1", "alt_1", "alternative_1", default="Alternative A")
